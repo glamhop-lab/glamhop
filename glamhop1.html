@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlamHop | The Future Arrives 2026</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+ghDark: '#020617', // Ultra Dark Slate
+ghCyan: '#06B6D4', // Electric Cyan
+ghPink: '#EC4899', // Neon Pink
+ghGreen: '#10B981',
+},
+fontFamily: {
+sans: ['Rajdhani', 'sans-serif'],
+display: ['Orbitron', 'sans-serif'],
+},
+animation: {
+'pulse-glow': 'pulseGlow 3s infinite',
+'float': 'float 6s ease-in-out infinite',
+},
+keyframes: {
+pulseGlow: {
+'0%, 100%': { opacity: 0.5, filter: 'brightness(1)' },
+'50%': { opacity: 1, filter: 'brightness(1.5)' },
+},
+float: {
+'0%, 100%': { transform: 'translateY(0)' },
+'50%': { transform: 'translateY(-10px)' },
+}
+}
+}
+}
+}
+</script>
+
+<style>
+body {
+background-color: #020617;
+color: white;
+overflow: hidden; /* Prevent scrolling */
+}
+
+/* Canvas container for the network effect */
+#canvas-container {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: 0;
+background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+background: rgba(15, 23, 42, 0.4);
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+border: 1px solid rgba(6, 182, 212, 0.1);
+box-shadow: 0 0 40px rgba(6, 182, 212, 0.05);
+}
+
+/* Glitch Text Effect */
+.glitch {
+position: relative;
+color: white;
+}
+.glitch::before, .glitch::after {
+content: attr(data-text);
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: #020617;
+}
+.glitch::before {
+left: 2px;
+text-shadow: -2px 0 #EC4899;
+clip: rect(24px, 550px, 90px, 0);
+animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+.glitch::after {
+left: -2px;
+text-shadow: -2px 0 #06B6D4;
+clip: rect(85px, 550px, 140px, 0);
+animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+0% { clip: rect(10px, 9999px, 30px, 0); }
+20% { clip: rect(80px, 9999px, 100px, 0); }
+40% { clip: rect(10px, 9999px, 50px, 0); }
+60% { clip: rect(90px, 9999px, 95px, 0); }
+80% { clip: rect(20px, 9999px, 60px, 0); }
+100% { clip: rect(70px, 9999px, 90px, 0); }
+}
+@keyframes glitch-anim-2 {
+0% { clip: rect(60px, 9999px, 70px, 0); }
+20% { clip: rect(10px, 9999px, 20px, 0); }
+40% { clip: rect(80px, 9999px, 90px, 0); }
+60% { clip: rect(30px, 9999px, 40px, 0); }
+80% { clip: rect(50px, 9999px, 60px, 0); }
+100% { clip: rect(10px, 9999px, 30px, 0); }
+}
+
+/* Neon Input Focus */
+.neon-input:focus {
+box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+border-color: #06B6D4;
+}
+</style>
+</head>
+<body class="flex flex-col min-h-screen relative">
+
+<!-- Interactive Background -->
+<div id="canvas-container"></div>
+
+<!-- Navigation -->
+<nav class="relative z-50 w-full px-8 py-8 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<i class="fa-solid fa-bolt text-ghCyan text-xl animate-pulse"></i>
+<span class="font-display text-2xl font-bold tracking-widest text-white">GLAM<span class="text-ghCyan">HOP</span></span>
+</div>
+<div class="hidden md:flex items-center gap-2 border border-ghCyan/30 px-4 py-1 rounded-full bg-ghDark/50 backdrop-blur-sm">
+<span class="w-2 h-2 bg-ghGreen rounded-full animate-ping"></span>
+<span class="text-xs font-mono text-ghCyan tracking-widest">STATUS: PRE-LAUNCH</span>
+</div>
+</nav>
+
+<!-- Main Content -->
+<main class="relative z-10 flex-grow flex flex-col items-center justify-center px-4 text-center">
+
+<!-- Headline Block -->
+<div class="mb-8 animate-float">
+<h1 class="text-6xl md:text-9xl font-display font-black leading-none uppercase tracking-tighter glitch" data-text="BYPASS THE GRIDLOCK">
+BYPASS THE <br>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-ghCyan to-ghPink">GRIDLOCK</span>
+</h1>
+</div>
+
+<!-- Subheadline -->
+<div class="mb-16 max-w-3xl">
+<div class="h-px w-20 bg-gradient-to-r from-transparent via-ghCyan to-transparent mx-auto mb-6"></div>
+<p class="text-xl md:text-2xl text-gray-300 font-light font-mono tracking-wide uppercase">
+UK's 1st <span class="text-white font-bold">Eco-Logistical Ecosystem</span> for the Beauty Industry
+</p>
+<div class="h-px w-20 bg-gradient-to-r from-transparent via-ghCyan to-transparent mx-auto mt-6"></div>
+</div>
+
+<!-- Waitlist Module -->
+<div class="w-full max-w-xl relative group">
+<!-- Glow Effect behind container -->
+<div class="absolute -inset-1 bg-gradient-to-r from-ghCyan to-ghPink rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+
+<div class="glass-panel p-8 md:p-10 rounded-xl relative">
+<h3 class="font-display text-2xl md:text-3xl font-bold mb-2">Are you ready for the shift?</h3>
+<p class="text-gray-400 text-sm font-mono mb-8">JOIN THE PRIORITY ACCESS LIST</p>
+
+<form onsubmit="handleJoin(event)" class="flex flex-col gap-4">
+<div class="relative">
+<i class="fa-solid fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+<input type="email" placeholder="ENTER YOUR EMAIL" required
+class="neon-input w-full bg-ghDark/80 border border-ghCyan/30 text-white font-mono py-4 pl-12 pr-6 rounded-lg outline-none transition duration-300 placeholder-gray-600 uppercase">
+</div>
+
+<button type="submit" class="w-full bg-gradient-to-r from-ghCyan to-ghBlue text-white font-display font-bold text-lg py-4 rounded-lg uppercase tracking-widest hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] transition duration-300 transform hover:scale-[1.02]">
+Secure Access
+</button>
+</form>
+
+<div id="successMessage" class="hidden mt-6 text-ghGreen font-mono text-sm border border-ghGreen/30 bg-ghGreen/10 py-3 rounded-lg flex items-center justify-center gap-2">
+<i class="fa-solid fa-circle-check"></i>
+<span>ACCESS GRANTED. YOU ARE ON THE LIST.</span>
+</div>
+</div>
+</div>
+
+<!-- Metrics Row -->
+<div class="mt-16 grid grid-cols-3 gap-8 md:gap-16 text-center opacity-70">
+<div>
+<i class="fa-solid fa-bolt text-ghCyan text-xl mb-2"></i>
+<p class="text-[10px] md:text-xs font-mono text-gray-400 tracking-widest uppercase">Zero Emissions</p>
+</div>
+<div>
+<i class="fa-solid fa-clock text-ghPink text-xl mb-2"></i>
+<p class="text-[10px] md:text-xs font-mono text-gray-400 tracking-widest uppercase">30 Min Delivery</p>
+</div>
+<div>
+<i class="fa-solid fa-shield-halved text-ghGreen text-xl mb-2"></i>
+<p class="text-[10px] md:text-xs font-mono text-gray-400 tracking-widest uppercase">Vetted Pros</p>
+</div>
+</div>
+
+</main>
+
+<!-- Footer -->
+<footer class="relative z-10 w-full p-8 mt-4 text-center text-[10px] font-mono text-gray-600 uppercase tracking-widest">
+&copy; 2026 GLAMHOP UK LTD. | LONDON • BANGALORE
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.net.min.js"></script>
+<script>
+// --- 1. VANTA.JS NETWORK EFFECT ---
+// This creates the cool connecting dots background without heavy coding
+document.addEventListener('DOMContentLoaded', () => {
+try {
+VANTA.NET({
+el: "#canvas-container",
+mouseControls: true,
+touchControls: true,
+gyroControls: false,
+minHeight: 200.00,
+minWidth: 200.00,
+scale: 1.00,
+scaleMobile: 1.00,
+color: 0x06B6D4, // Cyan Dots
+backgroundColor: 0x020617, // Dark Navy Background
+points: 12.00,
+maxDistance: 22.00,
+spacing: 18.00,
+showDots: true
+})
+} catch (e) {
+console.log("Vanta JS fallback: simple gradient used.");
+}
+});
+
+// --- 2. FORM HANDLING ---
+function handleJoin(e) {
+e.preventDefault();
+const form = e.target;
+const btn = form.querySelector('button');
+const successMsg = document.getElementById('successMessage');
+
+// Tech loading effect
+const originalText = btn.innerText;
+btn.innerHTML = "<i class='fa-solid fa-circle-notch fa-spin'></i> PROCESSING...";
+btn.classList.add('opacity-70', 'cursor-wait');
+
+setTimeout(() => {
+form.style.display = 'none';
+successMsg.classList.remove('hidden');
+successMsg.classList.add('animate-pulse');
+}, 1200);
+}
+</script>
+</body>
+</html>
